@@ -1,0 +1,112 @@
+<html>
+
+<head>
+    <title>Area Quadrada</title>
+    <script>
+        function calcular() {
+            const base = document.getElementById("base").value;
+            const altura = document.getElementById("altura").value;
+            const area = parseFloat(base) * parseFloat(altura);
+
+            if (base === "" || altura === "") {
+                document.getElementById("resultado").innerHTML = "Todos os campos precisam ser preenchidos";
+            } else {
+                document.getElementById("resultado").innerHTML = "Area quadrada igual a: " + area;
+            }
+        }
+        function testecalcular() {
+            const base = 10;
+            const altura = 5;
+            const area = base * altura;
+
+            if (area !== 50) {
+                document.getElementById("resultado").innerHTML = "ERRO! Esperado valor 50 m²";
+            } else {
+                document.getElementById("resultado").innerHTML = "CORRETO! Valor exatamente com o esperado 50 m²";
+            }
+        }
+        function testecomponente() {
+            const base = document.getElementById('base');
+            const altura = document.getElementById('altura');
+            const botcalcular = document.getElementById('botcalcular');
+            const bottestecalcular = document.getElementById('bottestecalcular');
+            const bottestecomponente = document.getElementById('bottestecomponente');
+
+            if (base) {
+                document.getElementById("resultado").innerHTML = "O input BASE existe";
+            } else {
+                document.getElementById("resultado").innerHTML = "O input BASE não existe";
+            }
+
+            if (altura) {
+                document.getElementById("resultado1").innerHTML = "O input ALTURA existe";
+            } else {
+                document.getElementById("resultado1").innerHTML = "O input ALTURA não existe";
+            }
+
+            if (botcalcular) {
+                document.getElementById("resultado2").innerHTML = "O botao CALCULAR existe";
+            } else {
+                document.getElementById("resultado2").innerHTML = "O botao CALCULAR não existe";
+            }
+
+            if (bottestecalcular) {
+                document.getElementById("resultado3").innerHTML = "O botao TESTE CALCULO existe";
+            } else {
+                document.getElementById("resultado3").innerHTML = "O botao TESTE CALCULO não existe";
+            }
+
+            if (bottestecomponente) {
+                document.getElementById("resultado4").innerHTML = "O botao TESTE COMPONENTE existe";
+            } else {
+                document.getElementById("resultado4").innerHTML = "O botao TESTE COMPONENTE não existe";
+            }
+        }
+        function limpar() {
+            document.getElementById("base").value = "";
+            document.getElementById("altura").value = "";
+            document.getElementById("resultado").innerHTML = "O resultado aparecerá aqui";
+            document.getElementById("resultado1").innerHTML = "";
+            document.getElementById("resultado2").innerHTML = "";
+            document.getElementById("resultado3").innerHTML = "";
+            document.getElementById("resultado4").innerHTML = "";
+        }
+
+    </script>
+</head>
+
+<body>
+    <h2>Calculadora de Area Quadrada</h2>
+
+    <input id="base" type="number" placeholder="Informe a Base">
+    <input id="altura" type="number" placeholder="Informe a Altura">
+
+    <h3>
+        <button id="botcalcular" onclick="calcular()">Calcular</button>
+        <button id="bottestecalcular" onclick="testecalcular()">Teste Calculo</button>
+        <button id="bottestecomponente" onclick="testecomponente()">Teste Componente</button>
+        <button id="botlimpar" onclick="limpar()">Limpar</button>
+    </h3>
+
+
+    <h4>
+        <div1 id="resultado">O resultado aparecerá aqui</div1>
+    </h4>
+    <h4>
+        <div1 id="resultado1"></div1>
+    </h4>
+    <h4>
+        <div1 id="resultado2"></div1>
+    </h4>
+    <h4>
+        <div1 id="resultado3"></div1>
+    </h4>
+    <h4>
+        <div1 id="resultado4"></div1>
+    </h4>
+
+
+
+</body>
+
+</html>
